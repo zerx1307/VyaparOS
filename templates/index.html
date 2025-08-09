@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}VyaparOS - Empowering Micro-Entrepreneurs{% endblock %}
+
+{% block styles %}
+<style>
+    .hero {
+        background-color: #f8f9fa;
+        padding: 4rem 0;
+        border-radius: 0.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .feature-icon {
+        font-size: 2rem;
+        color: #0d6efd;
+        margin-bottom: 1rem;
+    }
+    
+    .testimonial {
+        background-color: #ffffff;
+        border-left: 4px solid #0d6efd;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">VyaparOS</h1>
+        <p class="lead mb-4">Empowering Micro-Entrepreneurs with Smart Business Management</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4 gap-3">Get Started</a>
+            <a href="#features" class="btn btn-outline-secondary btn-lg px-4">Learn More</a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container" id="features">
+    <h2 class="text-center mb-4">Core Features</h2>
+    <div class="row g-4 py-3 row-cols-1 row-cols-md-3">
+        <div class="col d-flex">
+            <div class="card flex-fill">
+                <div class="card-body text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3 class="card-title">Unified Dashboard</h3>
+                    <p class="card-text">See real-time business performance with visual insights on cash flow, top-selling items, pending payments, and critical stock levels — all in one glance.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col d-flex">
+            <div class="card flex-fill">
+                <div class="card-body text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h3 class="card-title">Instant GST Filing</h3>
+                    <p class="card-text">"One-Click GST Filing" with automatic invoice capture and built-in government compliance checks. Suggests corrections for errors before filing to reduce rejections.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col d-flex">
+            <div class="card flex-fill">
+                <div class="card-body text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="card-title">Integrated Bookkeeping</h3>
+                    <p class="card-text">Sync inventory, sales, payments, and expenses. Smart auto-categorization and reconciliation simplify accounting.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col d-flex">
+            <div class="card flex-fill">
+                <div class="card-body text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="card-title">AI Business Advisor</h3>
+                    <p class="card-text">Personalized, plain-language insights — e.g., "Order more of Product X, stock running low" or "Follow up with Customer Y to increase repeat sales".</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col d-flex">
+            <div class="card flex-fill">
+                <div class="card-body text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="card-title">Simplified CRM</h3>
+                    <p class="card-text">Store customer history and reminders; send auto WhatsApp/SMS follow-ups for overdue invoices or promotions.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col d-flex">
+            <div class="card flex-fill">
+                <div class="card-body text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3 class="card-title">Mobile Payments & QR Collection</h3>
+                    <p class="card-text">Accept UPI/lite, card, or wallet payments. Instantly reconcile collections against invoices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Features Section -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Enhanced Features</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4><i class="fas fa-wifi-slash text-primary me-2"></i> Offline Mode & Auto-Sync</h4>
+                    <p>Work offline, even in internet-poor regions. Data auto-syncs safely when back online — crucial for rural and semi-urban entrepreneurs.</p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4><i class="fas fa-microphone text-primary me-2"></i> Voice Assistant</h4>
+                    <p>AI-powered voice commands in regional languages for invoice creation, stock checks, and expense logging, making it accessible for non-tech-savvy users.</p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4><i class="fas fa-truck text-primary me-2"></i> Smart Vendor Management</h4>
+                    <p>Auto-reminders for recurring purchase orders, supplier payment due alerts, and easy import of price lists.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4><i class="fas fa-hand-holding-usd text-primary me-2"></i> Micro-Loan Integration</h4>
+                    <p>One-click access to trusted micro-finance or working capital partners with AI-based eligibility check and easy application.</p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4><i class="fas fa-receipt text-primary me-2"></i> Digital Receipt Locker</h4>
+                    <p>Safely store digital copies of bills/warranties; customers get digital receipts via WhatsApp/SMS.</p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4><i class="fas fa-users-cog text-primary me-2"></i> Community Support & Learning</h4>
+                    <p>Built-in access to a knowledge hub and entrepreneur peer-support forum to ask doubts and share solutions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">What Our Users Say</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="testimonial">
+                <p>"VyaparOS transformed my small grocery store management. Now I can track inventory and send payment reminders even without internet."</p>
+                <p class="fw-bold mb-0">- Raj Sharma, Grocery Store Owner</p>
+                <small>Jaipur, Rajasthan</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial">
+                <p>"The voice commands in Tamil language are a game changer. I can create invoices and check stock without typing anything."</p>
+                <p class="fw-bold mb-0">- Lakshmi Subramaniam, Textile Shop Owner</p>
+                <small>Coimbatore, Tamil Nadu</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="testimonial">
+                <p>"Filing GST returns used to be a nightmare. Now it's just one click, and the system even suggests corrections before filing."</p>
+                <p class="fw-bold mb-0">- Ahmed Khan, Electronics Store Owner</p>
+                <small>Lucknow, Uttar Pradesh</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center p-5">
+                    <h2>Ready to Transform Your Business?</h2>
+                    <p class="lead">Join thousands of micro-entrepreneurs who are growing their business with VyaparOS</p>
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg mt-3">Register Now - It's Free!</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

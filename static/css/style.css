@@ -1,0 +1,231 @@
+/* VyaparOS Custom CSS */
+
+:root {
+    --primary: #0d6efd;
+    --secondary: #6c757d;
+    --success: #198754;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --light: #f8f9fa;
+    --dark: #212529;
+}
+
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+}
+
+.card {
+    border-radius: 0.5rem;
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.btn {
+    border-radius: 0.35rem;
+}
+
+.table th {
+    font-weight: 600;
+    color: #6c757d;
+}
+
+/* Navbar Styles */
+.navbar {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+/* Dashboard Specific */
+.stats-card {
+    transition: all 0.3s;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+}
+
+.insight-card {
+    border-left: 4px solid var(--primary);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: white;
+    border-radius: 0.25rem;
+}
+
+/* Voice Assistant */
+.voice-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    transition: all 0.3s;
+}
+
+.voice-button:hover {
+    transform: scale(1.1);
+}
+
+.voice-button.listening {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7);
+    }
+    
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(13, 110, 253, 0);
+    }
+    
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+    }
+}
+
+/* Offline Mode Indicator */
+.offline-indicator {
+    padding: 0.25rem 0.5rem;
+    background-color: var(--warning);
+    color: var(--dark);
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Invoice Styles */
+.invoice-status-paid {
+    color: var(--success);
+}
+
+.invoice-status-pending {
+    color: var(--warning);
+}
+
+.invoice-status-overdue {
+    color: var(--danger);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .quick-action-btn {
+        font-size: 0.875rem;
+    }
+    
+    .stats-value {
+        font-size: 1.5rem;
+    }
+    
+    .voice-button {
+        width: 50px;
+        height: 50px;
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background-color: white !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #dee2e6 !important;
+    }
+}
+
+/* Form Styles */
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: var(--primary);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Login & Registration */
+.auth-card {
+    max-width: 450px;
+    margin: 2rem auto;
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Dashboard Widgets */
+.widget {
+    margin-bottom: 1.5rem;
+}
+
+.widget-header {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+    background-color: white;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.widget-body {
+    padding: 1rem;
+    background-color: white;
+}
+
+/* Chat Bot Styles */
+.chat-window {
+    height: 400px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #f8f9fa;
+}
+
+.chat-message {
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    max-width: 80%;
+    clear: both;
+}
+
+.chat-message-user {
+    background-color: var(--primary);
+    color: white;
+    float: right;
+}
+
+.chat-message-bot {
+    background-color: #e9ecef;
+    color: var(--dark);
+    float: left;
+}

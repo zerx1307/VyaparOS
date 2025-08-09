@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "chart.js": "^4.5.0",
+    "chartjs": "^0.3.24",
+    "js": "^0.1.0"
+  }
+}

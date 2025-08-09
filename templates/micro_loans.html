@@ -1,0 +1,1296 @@
+{% extends "base.html" %}
+
+{% block title %}Micro-Loans | VyaparOS{% endblock %}
+
+{% block styles %}
+<style>
+    .loan-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .loan-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    .loan-provider-logo {
+        height: 40px;
+        object-fit: contain;
+    }
+    
+    .interest-badge {
+        font-size: 1.2rem;
+        padding: 0.5rem 0.75rem;
+    }
+    
+    .loan-status-pending {
+        color: #ffc107;
+    }
+    
+    .loan-status-approved {
+        color: #198754;
+    }
+    
+    .loan-status-rejected {
+        color: #dc3545;
+    }
+    
+    .loan-status-disbursed {
+        color: #0d6efd;
+    }
+    
+    .progress-tracker {
+        display: flex;
+        margin: 2rem 0;
+    }
+    
+    .progress-step {
+        flex: 1;
+        position: relative;
+        text-align: center;
+        padding-top: 30px;
+    }
+    
+    .progress-step:before {
+        content: '';
+        position: absolute;
+        top: 15px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #e9ecef;
+    }
+    
+    .progress-step:first-child:before {
+        left: 50%;
+        width: 50%;
+    }
+    
+    .progress-step:last-child:before {
+        width: 50%;
+    }
+    
+    .progress-marker {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: #e9ecef;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        margin: 0 auto;
+        position: relative;
+        z-index: 5;
+    }
+    
+    .progress-step.active .progress-marker {
+        background-color: #0d6efd;
+    }
+    
+    .progress-step.completed .progress-marker {
+        background-color: #198754;
+    }
+    
+    .progress-step.active:before,
+    .progress-step.completed:before {
+        background-color: #198754;
+    }
+    
+    .progress-text {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+    
+    .progress-step.active .progress-text {
+        color: #212529;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2><i class="fas fa-hand-holding-usd me-2"></i> Business Micro-Loans</h2>
+        <p class="text-muted">Access quick working capital for your business needs</p>
+    </div>
+</div>
+
+<!-- Loan Eligibility Check Card -->
+<div class="card shadow-sm mb-4" id="eligibilityCard">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Check Your Loan Eligibility</h5>
+    </div>
+    <div class="card-body">
+        <p>Find out how much funding your business can qualify for without affecting your credit score.</p>
+        
+        <form id="eligibilityForm">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="business_vintage" class="form-label">How long have you been in business?</label>
+                    <select class="form-select" id="business_vintage" required>
+                        <option value="">Select an option</option>
+                        <option value="0">Less than 6 months</option>
+                        <option value="6">6 months to 1 year</option>
+                        <option value="12">1 to 2 years</option>
+                        <option value="24">2 to 5 years</option>
+                        <option value="60">More than 5 years</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="avg_monthly_revenue" class="form-label">Average Monthly Revenue (₹)</label>
+                    <div class="input-group">
+                        <span class="input-group-text">₹</span>
+                        <input type="number" class="form-control" id="avg_monthly_revenue" required min="0">
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="business_type" class="form-label">Business Type</label>
+                    <select class="form-select" id="business_type" required>
+                        <option value="">Select an option</option>
+                        <option value="Retail">Retail Shop</option>
+                        <option value="Manufacturing">Manufacturing</option>
+                        <option value="Services">Services</option>
+                        <option value="Wholesale">Wholesale</option>
+                        <option value="Restaurant">Restaurant/Food</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <label class="form-label">Do you have GST Registration?</label>
+                    <div class="d-flex">
+                        <div class="form-check me-3">
+                            <input class="form-check-input" type="radio" name="gst_registered" id="gst_yes" value="true">
+                            <label class="form-check-label" for="gst_yes">Yes</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="gst_registered" id="gst_no" value="false">
+                            <label class="form-check-label" for="gst_no">No</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terms_agree" required>
+                        <label class="form-check-label" for="terms_agree">
+                            I authorize VyaparOS to check my loan eligibility. This will not affect my credit score.
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search me-1"></i> Check Eligibility
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Loan Offers Card (initially hidden) -->
+<div class="card shadow-sm mb-4" id="loanOffersCard" style="display: none;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Your Loan Offers</h5>
+        <button class="btn btn-sm btn-outline-secondary" id="backToEligibilityBtn">
+            <i class="fas fa-arrow-left me-1"></i> Back
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-success mb-4">
+            <div class="d-flex">
+                <div>
+                    <i class="fas fa-check-circle fa-2x me-3 mt-1"></i>
+                </div>
+                <div>
+                    <h5>Good news! You pre-qualify for business loans</h5>
+                    <p class="mb-0">Based on your business profile, we've found multiple loan options for you. Compare and choose the best fit for your needs.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row" id="loanOffersList">
+            <!-- Loan Offer Card 1 -->
+            <div class="col-lg-4 mb-3">
+                <div class="card h-100 loan-card">
+                    <div class="card-header bg-light">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <img src="https://via.placeholder.com/120x40?text=Rupeek" alt="Rupeek" class="loan-provider-logo">
+                            <span class="badge bg-primary interest-badge">15% p.a.</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">GST Advantage Loan</h5>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Loan Amount:</span>
+                                    <strong>Up to ₹3,00,000</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Term:</span>
+                                    <strong>3, 6 or 12 months</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Processing Fee:</span>
+                                    <strong>1.5%</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Disbursement:</span>
+                                    <strong>Within 48 hours</strong>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="text-center mb-3">
+                            <button class="btn btn-primary w-100 apply-loan-btn" data-provider="rupeek" data-offer="GSTPLUS2023">
+                                Apply Now
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1"></i> Pre-qualified with no impact to credit score
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="accordion accordion-flush" id="accordionRupeek">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingRupeek">
+                                    <button class="accordion-button collapsed p-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRupeek" aria-expanded="false" aria-controls="collapseRupeek">
+                                        <small>View Requirements</small>
+                                    </button>
+                                </h2>
+                                <div id="collapseRupeek" class="accordion-collapse collapse" aria-labelledby="headingRupeek" data-bs-parent="#accordionRupeek">
+                                    <div class="accordion-body p-2">
+                                        <small>
+                                            <ul class="mb-0 ps-3">
+                                                <li>PAN Card</li>
+                                                <li>GST Returns (6 months)</li>
+                                                <li>Bank Statements (3 months)</li>
+                                            </ul>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Loan Offer Card 2 -->
+            <div class="col-lg-4 mb-3">
+                <div class="card h-100 loan-card">
+                    <div class="card-header bg-light">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <img src="https://via.placeholder.com/120x40?text=LendingKart" alt="LendingKart" class="loan-provider-logo">
+                            <span class="badge bg-success interest-badge">13.5% p.a.</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Premium Business Loan</h5>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Loan Amount:</span>
+                                    <strong>Up to ₹5,00,000</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Term:</span>
+                                    <strong>6, 12, 24 or 36 months</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Processing Fee:</span>
+                                    <strong>1%</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Disbursement:</span>
+                                    <strong>Within 72 hours</strong>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="text-center mb-3">
+                            <button class="btn btn-success w-100 apply-loan-btn" data-provider="lendingkart" data-offer="PREMIUM2023">
+                                Apply Now
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1"></i> Pre-qualified with no impact to credit score
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="accordion accordion-flush" id="accordionLendingKart">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingLendingKart">
+                                    <button class="accordion-button collapsed p-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLendingKart" aria-expanded="false" aria-controls="collapseLendingKart">
+                                        <small>View Requirements</small>
+                                    </button>
+                                </h2>
+                                <div id="collapseLendingKart" class="accordion-collapse collapse" aria-labelledby="headingLendingKart" data-bs-parent="#accordionLendingKart">
+                                    <div class="accordion-body p-2">
+                                        <small>
+                                            <ul class="mb-0 ps-3">
+                                                <li>PAN Card</li>
+                                                <li>GST Returns (12 months)</li>
+                                                <li>Bank Statements (12 months)</li>
+                                                <li>Business Registration Proof</li>
+                                            </ul>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Loan Offer Card 3 -->
+            <div class="col-lg-4 mb-3">
+                <div class="card h-100 loan-card">
+                    <div class="card-header bg-light">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <img src="https://via.placeholder.com/120x40?text=Rupeek" alt="Rupeek" class="loan-provider-logo">
+                            <span class="badge bg-secondary interest-badge">18% p.a.</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Basic Business Loan</h5>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Loan Amount:</span>
+                                    <strong>Up to ₹2,00,000</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Term:</span>
+                                    <strong>3, 6 or 12 months</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Processing Fee:</span>
+                                    <strong>2%</strong>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between">
+                                    <span>Disbursement:</span>
+                                    <strong>Within 24 hours</strong>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="text-center mb-3">
+                            <button class="btn btn-outline-primary w-100 apply-loan-btn" data-provider="rupeek" data-offer="BASIC2023">
+                                Apply Now
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1"></i> Pre-qualified with no impact to credit score
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <div class="accordion accordion-flush" id="accordionBasic">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingBasic">
+                                    <button class="accordion-button collapsed p-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBasic" aria-expanded="false" aria-controls="collapseBasic">
+                                        <small>View Requirements</small>
+                                    </button>
+                                </h2>
+                                <div id="collapseBasic" class="accordion-collapse collapse" aria-labelledby="headingBasic" data-bs-parent="#accordionBasic">
+                                    <div class="accordion-body p-2">
+                                        <small>
+                                            <ul class="mb-0 ps-3">
+                                                <li>PAN Card</li>
+                                                <li>Bank Statements (6 months)</li>
+                                            </ul>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loan Application Card (initially hidden) -->
+<div class="card shadow-sm mb-4" id="loanApplicationCard" style="display: none;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Loan Application</h5>
+        <button class="btn btn-sm btn-outline-secondary" id="backToOffersBtn">
+            <i class="fas fa-arrow-left me-1"></i> Back to Offers
+        </button>
+    </div>
+    <div class="card-body">
+        <div id="applicationProgress">
+            <div class="progress-tracker">
+                <div class="progress-step active">
+                    <div class="progress-marker">1</div>
+                    <div class="progress-text">Loan Details</div>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-marker">2</div>
+                    <div class="progress-text">Documents</div>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-marker">3</div>
+                    <div class="progress-text">Review</div>
+                </div>
+                <div class="progress-step">
+                    <div class="progress-marker">4</div>
+                    <div class="progress-text">Submit</div>
+                </div>
+            </div>
+            
+            <!-- Step 1: Loan Details -->
+            <div id="step1" class="application-step">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card bg-light h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">Selected Offer</h6>
+                                <p class="mb-1"><strong id="selectedLoanName">Premium Business Loan</strong></p>
+                                <p class="mb-1">Provider: <span id="selectedLoanProvider">LendingKart</span></p>
+                                <p class="mb-1">Interest Rate: <span id="selectedLoanRate">13.5% p.a.</span></p>
+                                <p class="mb-0">Max Amount: <span id="selectedLoanMaxAmount">₹5,00,000</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-8">
+                        <form id="loanDetailsForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="loanAmount" class="form-label">Loan Amount (₹)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="number" class="form-control" id="loanAmount" required min="10000" max="500000" value="200000">
+                                    </div>
+                                    <div class="form-text">Min: ₹10,000 | Max: ₹5,00,000</div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="loanTerm" class="form-label">Loan Term</label>
+                                    <select class="form-select" id="loanTerm" required>
+                                        <option value="6">6 months</option>
+                                        <option value="12" selected>12 months</option>
+                                        <option value="24">24 months</option>
+                                        <option value="36">36 months</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="loanPurpose" class="form-label">Loan Purpose</label>
+                                    <select class="form-select" id="loanPurpose" required>
+                                        <option value="">Select purpose</option>
+                                        <option value="working_capital">Working Capital</option>
+                                        <option value="inventory">Inventory Purchase</option>
+                                        <option value="equipment">Equipment Purchase</option>
+                                        <option value="expansion">Business Expansion</option>
+                                        <option value="marketing">Marketing & Advertising</option>
+                                        <option value="other">Other Business Expense</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="card mb-3">
+                                        <div class="card-body">
+                                            <h6 class="card-title">Loan Summary</h6>
+                                            <div class="row">
+                                                <div class="col-md-4 mb-2">
+                                                    <small class="text-muted d-block">Loan Amount</small>
+                                                    <strong>₹2,00,000</strong>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <small class="text-muted d-block">Processing Fee (1%)</small>
+                                                    <strong>₹2,000</strong>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <small class="text-muted d-block">Disbursement Amount</small>
+                                                    <strong>₹1,98,000</strong>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <small class="text-muted d-block">Monthly EMI</small>
+                                                    <strong>₹18,052</strong>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <small class="text-muted d-block">Total Interest</small>
+                                                    <strong>₹16,624</strong>
+                                                </div>
+                                                <div class="col-md-4 mb-2">
+                                                    <small class="text-muted d-block">Total Repayment</small>
+                                                    <strong>₹2,16,624</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 text-end">
+                                    <button type="submit" class="btn btn-primary" id="nextToStep2Btn">
+                                        Next: Upload Documents <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 2: Document Upload (initially hidden) -->
+            <div id="step2" class="application-step" style="display: none;">
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Please upload clear and complete documents to avoid delays in processing your loan application.
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-id-card me-2 text-primary"></i> PAN Card
+                                    <span class="text-danger">*</span>
+                                </h6>
+                                <p class="text-muted small">Upload a clear photo or scan of your PAN card</p>
+                                
+                                <div class="mb-3">
+                                    <input type="file" class="form-control" id="panCard" accept="image/*, application/pdf" required>
+                                </div>
+                                
+                                <div class="d-flex align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="panVerify" required>
+                                        <label class="form-check-label small" for="panVerify">
+                                            I verify this is my valid PAN card
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-file-invoice me-2 text-primary"></i> GST Registration
+                                    <span class="text-danger">*</span>
+                                </h6>
+                                <p class="text-muted small">Upload your GST registration certificate</p>
+                                
+                                <div class="mb-3">
+                                    <input type="file" class="form-control" id="gstCertificate" accept="image/*, application/pdf" required>
+                                </div>
+                                
+                                <div class="d-flex align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="gstVerify" required>
+                                        <label class="form-check-label small" for="gstVerify">
+                                            This is my business's GST registration
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-university me-2 text-primary"></i> Bank Statements
+                                    <span class="text-danger">*</span>
+                                </h6>
+                                <p class="text-muted small">Last 12 months of business bank statements</p>
+                                
+                                <div class="mb-3">
+                                    <input type="file" class="form-control" id="bankStatements" accept="image/*, application/pdf" required multiple>
+                                    <div class="form-text">You can select multiple files</div>
+                                </div>
+                                
+                                <div class="d-flex align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="bankVerify" required>
+                                        <label class="form-check-label small" for="bankVerify">
+                                            These are complete and unmodified statements
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="fas fa-building me-2 text-primary"></i> Business Proof
+                                    <span class="text-danger">*</span>
+                                </h6>
+                                <p class="text-muted small">Shop & establishment certificate or business registration</p>
+                                
+                                <div class="mb-3">
+                                    <input type="file" class="form-control" id="businessProof" accept="image/*, application/pdf" required>
+                                </div>
+                                
+                                <div class="d-flex align-items-center">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="businessVerify" required>
+                                        <label class="form-check-label small" for="businessVerify">
+                                            This is a valid proof of my business
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12 d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary" id="backToStep1Btn">
+                            <i class="fas fa-arrow-left me-1"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-primary" id="nextToStep3Btn">
+                            Next: Review Application <i class="fas fa-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 3: Review Application (initially hidden) -->
+            <div id="step3" class="application-step" style="display: none;">
+                <div class="alert alert-warning mb-4">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    Please review your application details carefully before submission. You cannot edit the details after submission.
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">Loan Details</h6>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Loan Provider</small>
+                                <strong>LendingKart</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Loan Product</small>
+                                <strong>Premium Business Loan</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Loan Amount</small>
+                                <strong>₹2,00,000</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Loan Term</small>
+                                <strong>12 months</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Interest Rate</small>
+                                <strong>13.5% p.a.</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Processing Fee</small>
+                                <strong>₹2,000 (1%)</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">EMI Amount</small>
+                                <strong>₹18,052 per month</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Total Interest</small>
+                                <strong>₹16,624</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted d-block">Total Repayment</small>
+                                <strong>₹2,16,624</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title">Documents Uploaded</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <i class="fas fa-id-card me-2 text-primary"></i> PAN Card
+                                </div>
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Uploaded</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <i class="fas fa-file-invoice me-2 text-primary"></i> GST Registration
+                                </div>
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Uploaded</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <i class="fas fa-university me-2 text-primary"></i> Bank Statements
+                                </div>
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Uploaded</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <i class="fas fa-building me-2 text-primary"></i> Business Proof
+                                </div>
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Uploaded</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="termsCheckbox" required>
+                            <label class="form-check-label" for="termsCheckbox">
+                                I confirm that all information provided is accurate and complete. I authorize LendingKart to verify my credit information and process my loan application.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12 d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary" id="backToStep2Btn">
+                            <i class="fas fa-arrow-left me-1"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-success" id="submitApplicationBtn" disabled>
+                            Submit Application <i class="fas fa-check-circle ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 4: Application Submitted (initially hidden) -->
+            <div id="step4" class="application-step" style="display: none;">
+                <div class="text-center py-4">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success fa-5x"></i>
+                    </div>
+                    <h3>Application Submitted Successfully!</h3>
+                    <p class="mb-4 text-muted">Your loan application has been received and is being processed.</p>
+                    
+                    <div class="card w-75 mx-auto mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <small class="text-muted d-block">Loan Application ID</small>
+                                    <strong>LOAN202507151203</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <small class="text-muted d-block">Applied On</small>
+                                    <strong>July 15, 2025</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <small class="text-muted d-block">Status</small>
+                                    <strong class="text-primary">Under Review</strong>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <small class="text-muted d-block">Estimated Processing Time</small>
+                                    <strong>24-48 hours</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>You will receive updates on your loan application status via email and SMS.</p>
+                    
+                    <div class="mt-4">
+                        <button class="btn btn-primary" id="viewApplicationsBtn">
+                            <i class="fas fa-file-alt me-1"></i> View My Applications
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- My Loan Applications Card -->
+<div class="card shadow-sm mb-4" id="myLoansCard" style="display: none;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">My Loan Applications</h5>
+        <div>
+            <button class="btn btn-sm btn-outline-primary" id="checkNewOffersBtn">
+                <i class="fas fa-search me-1"></i> Check New Offers
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Provider</th>
+                        <th>Amount</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>LOAN202507151203</td>
+                        <td>LendingKart</td>
+                        <td>₹2,00,000</td>
+                        <td>Jul 15, 2025</td>
+                        <td><span class="badge bg-warning text-dark">Under Review</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary view-loan-btn" data-loan-id="LOAN202507151203">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>LOAN202506120937</td>
+                        <td>Rupeek</td>
+                        <td>₹1,50,000</td>
+                        <td>Jun 12, 2025</td>
+                        <td><span class="badge bg-success">Approved</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary view-loan-btn" data-loan-id="LOAN202506120937">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>LOAN202505231456</td>
+                        <td>LendingKart</td>
+                        <td>₹3,00,000</td>
+                        <td>May 23, 2025</td>
+                        <td><span class="badge bg-danger">Rejected</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary view-loan-btn" data-loan-id="LOAN202505231456">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Loan Detail Modal -->
+<div class="modal fade" id="loanDetailModal" tabindex="-1" aria-labelledby="loanDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loanDetailModalLabel">Loan Application Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-4 text-center">
+                    <h6 class="text-muted mb-2">Status</h6>
+                    <div class="d-inline-block px-4 py-2 rounded-pill bg-success bg-opacity-10 border border-success">
+                        <span class="fw-bold text-success">
+                            <i class="fas fa-check-circle me-2"></i> APPROVED
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0">Loan Details</h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Loan ID:</span>
+                                        <strong>LOAN202506120937</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Provider:</span>
+                                        <strong>Rupeek</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Loan Product:</span>
+                                        <strong>GST Advantage Loan</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Amount:</span>
+                                        <strong>₹1,50,000</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Term:</span>
+                                        <strong>12 months</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Interest Rate:</span>
+                                        <strong>15.0% p.a.</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Processing Fee:</span>
+                                        <strong>₹2,250 (1.5%)</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0">Application Timeline</h6>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <div class="d-flex">
+                                            <div class="flex-shrink-0 me-3 text-success">
+                                                <i class="fas fa-circle"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <strong>Application Submitted</strong>
+                                                    <small>Jun 12, 2025</small>
+                                                </div>
+                                                <small class="text-muted">Application received and processing started</small>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex">
+                                            <div class="flex-shrink-0 me-3 text-success">
+                                                <i class="fas fa-circle"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <strong>Document Verification</strong>
+                                                    <small>Jun 13, 2025</small>
+                                                </div>
+                                                <small class="text-muted">All documents verified successfully</small>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex">
+                                            <div class="flex-shrink-0 me-3 text-success">
+                                                <i class="fas fa-circle"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <strong>Credit Assessment</strong>
+                                                    <small>Jun 14, 2025</small>
+                                                </div>
+                                                <small class="text-muted">Credit assessment completed</small>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex">
+                                            <div class="flex-shrink-0 me-3 text-success">
+                                                <i class="fas fa-circle"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <strong>Loan Approved</strong>
+                                                    <small>Jun 15, 2025</small>
+                                                </div>
+                                                <small class="text-muted">Your loan has been approved</small>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <div class="d-flex">
+                                            <div class="flex-shrink-0 me-3 text-primary">
+                                                <i class="fas fa-circle"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between">
+                                                    <strong>Pending Disbursement</strong>
+                                                    <small>Current</small>
+                                                </div>
+                                                <small class="text-muted">Final verification before disbursement</small>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0">Disbursement & Repayment</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <h6>Disbursement Details</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Disbursement Amount:</span>
+                                        <strong>₹1,47,750</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Disbursement Date:</span>
+                                        <strong>Expected by Jun 18, 2025</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Account Number:</span>
+                                        <strong>XXXX1234</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <h6>Repayment Schedule</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Monthly EMI:</span>
+                                        <strong>₹13,548</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">First EMI Date:</span>
+                                        <strong>Jul 18, 2025</strong>
+                                    </li>
+                                    <li class="mb-2 d-flex justify-content-between">
+                                        <span class="text-muted">Total Repayment:</span>
+                                        <strong>₹1,62,576</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Please ensure your bank account has sufficient funds on the EMI due dates to avoid late payment charges.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Download Loan Agreement</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Variables to store application flow elements
+        const eligibilityCard = document.getElementById('eligibilityCard');
+        const loanOffersCard = document.getElementById('loanOffersCard');
+        const loanApplicationCard = document.getElementById('loanApplicationCard');
+        const myLoansCard = document.getElementById('myLoansCard');
+        
+        // Form elements
+        const eligibilityForm = document.getElementById('eligibilityForm');
+        const loanDetailsForm = document.getElementById('loanDetailsForm');
+        
+        // Step elements
+        const steps = document.querySelectorAll('.application-step');
+        const progressSteps = document.querySelectorAll('.progress-step');
+        
+        // Check eligibility form submission
+        eligibilityForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!eligibilityForm.checkValidity()) {
+                eligibilityForm.reportValidity();
+                return;
+            }
+            
+            // Show loading state (could be enhanced with an actual loading indicator)
+            setTimeout(function() {
+                // Hide eligibility card and show offers
+                eligibilityCard.style.display = 'none';
+                loanOffersCard.style.display = 'block';
+            }, 1000);
+        });
+        
+        // Back to eligibility button
+        document.getElementById('backToEligibilityBtn').addEventListener('click', function() {
+            loanOffersCard.style.display = 'none';
+            eligibilityCard.style.display = 'block';
+        });
+        
+        // Apply for loan buttons
+        document.querySelectorAll('.apply-loan-btn').forEach(function(button) {
+            button.addEventListener('click', function() {
+                // Get provider and offer details
+                const provider = this.getAttribute('data-provider');
+                const offer = this.getAttribute('data-offer');
+                
+                // In a real app, you would populate the loan application with the selected offer details
+                
+                // Hide offers and show application
+                loanOffersCard.style.display = 'none';
+                loanApplicationCard.style.display = 'block';
+                
+                // Set first step as active
+                showStep(0);
+            });
+        });
+        
+        // Back to offers button
+        document.getElementById('backToOffersBtn').addEventListener('click', function() {
+            loanApplicationCard.style.display = 'none';
+            loanOffersCard.style.display = 'block';
+        });
+        
+        // Function to show a specific step
+        function showStep(stepIndex) {
+            // Hide all steps
+            steps.forEach(step => step.style.display = 'none');
+            
+            // Update progress markers
+            progressSteps.forEach((step, index) => {
+                if (index < stepIndex) {
+                    step.classList.remove('active');
+                    step.classList.add('completed');
+                } else if (index === stepIndex) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+            
+            // Show current step
+            steps[stepIndex].style.display = 'block';
+        }
+        
+        // Next step buttons
+        document.getElementById('nextToStep2Btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!loanDetailsForm.checkValidity()) {
+                loanDetailsForm.reportValidity();
+                return;
+            }
+            
+            showStep(1);
+        });
+        
+        document.getElementById('nextToStep3Btn').addEventListener('click', function() {
+            // In a real app, you would validate document uploads
+            showStep(2);
+        });
+        
+        // Back step buttons
+        document.getElementById('backToStep1Btn').addEventListener('click', function() {
+            showStep(0);
+        });
+        
+        document.getElementById('backToStep2Btn').addEventListener('click', function() {
+            showStep(1);
+        });
+        
+        // Terms checkbox to enable submit button
+        document.getElementById('termsCheckbox').addEventListener('change', function() {
+            document.getElementById('submitApplicationBtn').disabled = !this.checked;
+        });
+        
+        // Submit application button
+        document.getElementById('submitApplicationBtn').addEventListener('click', function() {
+            // In a real app, you would submit the application to the server
+            
+            // Show loading state (could be enhanced with an actual loading indicator)
+            setTimeout(function() {
+                showStep(3);
+            }, 1500);
+        });
+        
+        // View applications button
+        document.getElementById('viewApplicationsBtn').addEventListener('click', function() {
+            loanApplicationCard.style.display = 'none';
+            myLoansCard.style.display = 'block';
+        });
+        
+        // Check new offers button
+        document.getElementById('checkNewOffersBtn').addEventListener('click', function() {
+            myLoansCard.style.display = 'none';
+            eligibilityCard.style.display = 'block';
+        });
+        
+        // View loan detail buttons
+        document.querySelectorAll('.view-loan-btn').forEach(function(button) {
+            button.addEventListener('click', function() {
+                const loanId = this.getAttribute('data-loan-id');
+                
+                // In a real app, you would fetch the loan details based on loanId
+                
+                // Show the loan detail modal
+                const loanDetailModal = new bootstrap.Modal(document.getElementById('loanDetailModal'));
+                loanDetailModal.show();
+            });
+        });
+        
+        // Calculate loan details based on inputs
+        document.getElementById('loanAmount').addEventListener('input', updateLoanSummary);
+        document.getElementById('loanTerm').addEventListener('change', updateLoanSummary);
+        
+        function updateLoanSummary() {
+            // In a real app, you would calculate these values based on actual loan parameters
+            // This is just a simplified simulation
+            
+            // Get values
+            const amount = parseFloat(document.getElementById('loanAmount').value) || 200000;
+            const term = parseInt(document.getElementById('loanTerm').value) || 12;
+            const interestRate = 13.5;
+            const processingFeePercent = 1;
+            
+            // Calculate values
+            const processingFee = amount * (processingFeePercent / 100);
+            const disbursementAmount = amount - processingFee;
+            
+            // Calculate EMI (simplified formula)
+            const monthlyRate = interestRate / 12 / 100;
+            const emi = amount * monthlyRate * Math.pow(1 + monthlyRate, term) / (Math.pow(1 + monthlyRate, term) - 1);
+            const totalRepayment = emi * term;
+            const totalInterest = totalRepayment - amount;
+            
+            // Update the loan summary
+            const summaryElement = document.querySelector('.loan-summary');
+            if (summaryElement) {
+                // In a real app, you would update the summary with the calculated values
+            }
+        }
+    });
+</script>
+{% endblock %}

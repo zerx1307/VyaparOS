@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Reports</h2>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted">Total Sales</h6>
+        <h3 class="mb-0">₹{{ '%.2f'|format(total_sales or 0) }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted">Expenses</h6>
+        <h3 class="mb-0 text-danger">₹{{ '%.2f'|format(total_expenses or 0) }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted">Outstanding</h6>
+        <h3 class="mb-0 text-warning">₹{{ '%.2f'|format(outstanding or 0) }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted">Estimated Profit</h6>
+        <h3 class="mb-0 text-success">₹{{ '%.2f'|format(profit or 0) }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="text-muted">(Figures derived from current invoices and expenses)</p>
+{% endblock %}
